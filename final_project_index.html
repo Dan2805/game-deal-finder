@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <title>Game Deal Finder | Home</title>
+        <link rel = "stylesheet" href = "final_project.css">
+        <link rel = "stylesheet" 
+        href = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>Game Deal Finder</h1>
+
+            <nav>
+                <a href = "final_project_index.html">Home</a>
+                <a href = "final_project_about.html">About</a>
+                <a href = "final_project_games.html">Find Games</a>
+                <a href = "final_project_help.html">Help</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class = "hero">
+                <h2>Find the Best Deals on PC Games</h2>
+                <p>Compare video game prices across digital stores and discover
+                    the best available deals.
+                </p>
+
+                <a href = "final_project_games.html" class = "button">Find Game Deals</a>
+            </section>
+
+            <section class = "section">
+                <h2>Featured Game Deals</h2>
+
+                <div class = "swiper">
+                    <div class = "swiper-wrapper" id = "featured-games">
+                        <div class = "swiper-slide">
+                            Loading game deals...
+                        </div>
+                    </div>
+
+                    <div class = "swiper-pagination"></div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Game Price Comparison</h2>
+                <p>Compare the prices of featured games.</p>
+
+                <div class = "chart-container">
+                    <canvas id = "priceChart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Game Deal Finder | INST377 Project</p>
+        </footer>
+
+        <script src = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+        <script src = "final_project_main.js"></script>
+    </body>
+</html>
