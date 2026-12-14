@@ -12,4 +12,4 @@ Target Browsers
 - Safari (IOS and macOS)
 
 Developer Manual
-For more information please read the [Developer Menu](docs\Developer_Manual.md)
+For more information please read the [Developer Menu](docs/Developer_Manual.md)
