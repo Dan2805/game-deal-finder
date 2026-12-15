@@ -18,6 +18,7 @@ store shopping cart information.
 - Chart.js: The game price comparison chart
 
 3. Project Structure
+- index.html: Main entry for the deployed website
 - final_project_index.html: Home page
 - final_project_about.html: About page
 - final_project_games.html: Game search and shopping cart
@@ -28,14 +29,18 @@ store shopping cart information.
 - api/games.js: Retrieves game deals from CheapShark
 - api/cart.js: Handles shopping cart database operations
 - docs/Developer_Manual.md: Developer documentation
+- package.json: Project dependencies and configuration
+- package-lock.json: Records installed dependency versions
+- gitignore: Prevents the sensitive files to be uploaded
+- READ.md: The documentation about this project
 
 4. Installation and Setup
 - Install Node.js
 - Open the project folder in Visual Studio Code (VS Code)
 - Open the terminal in the project folder
 - Install the project dependencies with: npm install
-- Create a .env.local in the project root with the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
-- Replace the placeholder values witht the credentials.
+- Create a .env.local file in the project root with the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
+- Replace the placeholder values with the Supabase credentials.
 
 5. Running the Application
 - Start the local development server: npx vercel dev and then opened with the 
@@ -53,7 +58,7 @@ SupaBase Shopping Cart:
 - DELETE /api/cart?id=ID - Removes a game using its database ID
 
 7. Database
-The application uses a SupaBase table named cart_items.
+The application uses a Supabase table named cart_items.
 
 The table holds the following columns:
 id - The unique cart identifier
@@ -70,6 +75,6 @@ created_at - Date and time the item was added
 Both of these libraries are loaded through CDN links in the HTML files.
 
 9. Security
-Enviornment variables are stored in .env.local and excluded from GitHub using
+Environment variables are stored in .env.local and excluded from GitHub using
 .gitignore. The SupaBase service role key must be PRIVATE and not included in
 frontend JavaScript or any shared files.
