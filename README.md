@@ -6,10 +6,10 @@ current game deals and Supabase to store shopping cart items. It contains pages 
 from the shopping cart, and has comparison charts based on the original and discounted prices. 
 
 Target Browsers
-- Google Chrome (IOS)
+- Google Chrome (iOS)
 - Firefox
 - Microsoft Edge
-- Safari (IOS and macOS)
+- Safari (iOS and macOS)
 
 Developer Manual
 For more information please read the [Developer Manual](docs/Developer_Manual.md)
