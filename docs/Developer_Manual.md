@@ -11,15 +11,15 @@ Audience
 This manual is intended for those who want to understand why the Game Deal Finder works the way it does.
 This manual provides the technical information that is needed to understand the project structure, install dependencies
 
-2. Installation And Setup 
-1. Install Node.js
-2. Clone the project repository from GitHub
-3. Open the project folder in Visual Studio Code (VS Code)
-4. Open the terminal in the project folder
-5. Install the project dependencies with: npm install
-6. Create a .env.local file in the project root with the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
-7. Replace the placeholder values with the Supabase credentials.
-8. In Supabase create a table named cart_items with the columns:
+2. Installation And Setup
+- Install Node.js
+- Clone the project repository from GitHub
+- Open the project folder in Visual Studio Code (VS Code)
+- Open the terminal in the project folder
+- Install the project dependencies with: npm install
+- Create a .env.local file in the project root with the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
+- Replace the placeholder values with the Supabase credentials.
+- In Supabase create a table named cart_items with the columns:
    - id
    - game_id
    - title
@@ -30,17 +30,17 @@ This manual provides the technical information that is needed to understand the 
 
 3. To Run The Application.
 To run the application, run these steps:
-1. Open the project folder in the terminal
-2. Start the local development server: npx vercel dev
-3. Open the application from the browser and localhost: http://localhost:3000/final_project_index.html
+- Open the project folder in the terminal
+- Start the local development server: npx vercel dev
+- Open the application from the browser and localhost: http://localhost:3000/final_project_index.html
 
 4. Testing
 To run the tests, I used Insomnia and here is how:
-1. GET /api/games: Confirmed that the games were retrieved
-2. GET /api/games?search=Elden%20Ring: Testing to make sure game returns the matching results of the name
-3. GET /api/cart: To confirm that the saved games were received.
-4. POST /api/cart: To confirm that a game can be added to the shopping cart
-5. DELETE /api/cart?id=ID: To confirm if the game can be removed from the shopping cart
+- GET /api/games: Confirmed that the games were retrieved
+- GET /api/games?search=Elden%20Ring: Testing to make sure game returns the matching results of the name
+- GET /api/cart: To confirm that the saved games were received.
+- POST /api/cart: To confirm that a game can be added to the shopping cart
+- DELETE /api/cart?id=ID: To confirm if the game can be removed from the shopping cart
 
 5. The application use two backend API files: api/games.js and api/cart.js
 CheapShark Game Deals
