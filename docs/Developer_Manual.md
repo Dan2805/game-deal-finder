@@ -7,74 +7,56 @@ deals, compare prices, and maintain a shopping cart.
 The application uses the CheapShark API to retrieve game deals and Supabase to 
 store shopping cart information.
 
-2. The Technologies I Used
-- HTML: Webpage structure
-- CSS: Webpage styling
-- JavaScript: Frontend functionality and handling API requests
-- Node.js: Handling the backend runtime
-- Vercel: Serverless backend functions and deployment
-- Supabase: Database storage to use to create the necessary tables
-- Swiper.js: The game slider used in this website
-- Chart.js: The game price comparison chart
+Audience
+This manual is intended for those who want to understand why the Game Deal Finder works the way it does.
+This manual provides the technical information that is needed to understand the project structure, install dependencies
 
-3. Project Structure
-- index.html: Main entry for the deployed website
-- final_project_index.html: Home page
-- final_project_about.html: About page
-- final_project_games.html: Game search and shopping cart
-- final_project_help.html: Help page
-- final_project.css: Website styling
-- final_project_main.js: Home page functionality
-- final_project_games.js: Game search and shopping cart functionality
-- api/games.js: Retrieves game deals from CheapShark
-- api/cart.js: Handles shopping cart database operations
-- docs/Developer_Manual.md: Developer documentation
-- package.json: Project dependencies and configuration
-- package-lock.json: Records installed dependency versions
-- gitignore: Prevents the sensitive files to be uploaded
-- READ.md: The documentation about this project
+2. Installation And Setup 
+1. Install Node.js
+2. Clone the project repository from GitHub
+3. Open the project folder in Visual Studio Code (VS Code)
+4. Open the terminal in the project folder
+5. Install the project dependencies with: npm install
+6. Create a .env.local file in the project root with the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
+7. Replace the placeholder values with the Supabase credentials.
+8. In Supabase create a table named cart_items with the columns:
+   - id
+   - game_id
+   - title
+   - sale_price
+   - store_id
+   - savings
+   - created_at
 
-4. Installation and Setup
-- Install Node.js
-- Open the project folder in Visual Studio Code (VS Code)
-- Open the terminal in the project folder
-- Install the project dependencies with: npm install
-- Create a .env.local file in the project root with the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
-- Replace the placeholder values with the Supabase credentials.
+3. To Run The Application.
+To run the application, run these steps:
+1. Open the project folder in the terminal
+2. Start the local development server: npx vercel dev
+3. Open the application from the browser and localhost: http://localhost:3000/final_project_index.html
 
-5. Running the Application
-- Start the local development server: npx vercel dev and then opened with the 
-http://localhost:3000/final_project_index.html, and the server needs to be running
-so the application can be used.
+4. Testing
+To run the tests, I used Insomnia and here is how:
+1. GET /api/games: Confirmed that the games were retrieved
+2. GET /api/games?search=Elden%20Ring: Testing to make sure game returns the matching results of the name
+3. GET /api/cart: To confirm that the saved games were received.
+4. POST /api/cart: To confirm that a game can be added to the shopping cart
+5. DELETE /api/cart?id=ID: To confirm if the game can be removed from the shopping cart
 
-6. Backend API Endpoints
-CheapShark Game Deals:
-- GET /api/games: Retrieves the available game deals.
-- GET /api/games?search=GAME_NAME - Searching for a specific game
+5. The application use two backend API files: api/games.js and api/cart.js
+CheapShark Game Deals
+- GET /api/games: It retrieves the game's deal from the CheapShark API
+- GET /api/games?search=GAME_NAME: Searches for game deals using the provided game name
 
-SupaBase Shopping Cart:
-- GET /api/cart - Retrieves saved cart items
-- POST /api/cart - Adds a game to the shopping cart
-- DELETE /api/cart?id=ID - Removes a game using its database ID
+Supabase Shopping Cart
+- GET /api/cart: Retrieves saved shopping cart items from Supabase
+- POST /api/cart: Adds a game to the shopping cart database
+- DELETE /api/cart?id=ID: Removes a shopping cart item using the database ID
 
-7. Database
-The application uses a Supabase table named cart_items.
+6. Known Bugs And Potential Bugs
+As of now there are no known bugs as I made sure the API requests and the formatting is correct.
+A potential bug that can occur is when the application may not work if the server is not running properly.
 
-The table holds the following columns:
-id - The unique cart identifier
-game_id - The CheapShark game identifier
-title - The name of the game
-sale_price - The current sale price
-store_id - The store identifier
-savings - The discount percentage
-created_at - Date and time the item was added
-
-8. External Libraries
-- Swiper.js: Used for the featured game slider
-- Chart.js: Used to display game price comparisons
-Both of these libraries are loaded through CDN links in the HTML files.
-
-9. Security
-Environment variables are stored in .env.local and excluded from GitHub using
-.gitignore. The SupaBase service role key must be PRIVATE and not included in
-frontend JavaScript or any shared files.
+7. Future Roadmap
+- Adding more digital stores from other APIs to give more variety
+- Adding more filtering and sorting options
+- Improving mobile user's experience with a better interface
